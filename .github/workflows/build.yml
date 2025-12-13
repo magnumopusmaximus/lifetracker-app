@@ -44,11 +44,12 @@ jobs:
     
     - name: Fix cordova.gradle build tools
       run: |
-        sed -i 's/buildToolsVersion = "33.0.2"/buildToolsVersion = "35.0.0"/g' platforms/android/CordovaLib/cordova.gradle
-        sed -i 's/buildToolsVersion 33.0.2/buildToolsVersion 35.0.0/g' platforms/android/app/build.gradle
-        sed -i 's/compileSdkVersion 33/compileSdkVersion 35/g' platforms/android/app/build.gradle
-        sed -i 's/targetSdkVersion 33/targetSdkVersion 35/g' platforms/android/app/build.gradle
-        sed -i 's/"33"/"35"/g' platforms/android/CordovaLib/cordova.gradle
+        find platforms/android -name "cordova.gradle" -o -name "build.gradle" | xargs sed -i 's/buildToolsVersion = "33.0.2"/buildToolsVersion = "35.0.0"/g'
+        find platforms/android -name "cordova.gradle" -o -name "build.gradle" | xargs sed -i 's/33\.0\.2/35.0.0/g'
+        find platforms/android -name "cordova.gradle" -o -name "build.gradle" | xargs sed -i 's/compileSdkVersion 33/compileSdkVersion 35/g'
+        find platforms/android -name "cordova.gradle" -o -name "build.gradle" | xargs sed -i 's/targetSdkVersion 33/targetSdkVersion 35/g'
+        find platforms/android -name "cordova.gradle" -o -name "build.gradle" | xargs sed -i 's/SDK_VERSION = 33/SDK_VERSION = 35/g'
+        find platforms/android -name "cordova.gradle" -o -name "build.gradle" | xargs sed -i 's/COMPILE_SDK_VERSION = 33/COMPILE_SDK_VERSION = 35/g'
     
     - name: Update SDK Version
       run: bash update-sdk.sh
