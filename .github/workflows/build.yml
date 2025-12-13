@@ -35,10 +35,14 @@ jobs:
         $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --licenses
         $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager "build-tools;35.0.0"
         $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager "platforms;android-35"
-        $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager "cmdline-tools;latest"
     
     - name: Install dependencies
       run: npm install -g cordova && npm install
+    
+    - name: Update config.xml for API 35
+      run: |
+        sed -i 's/android-33/android-35/g' config.xml
+        sed -i 's/<preference name="android-targetSdkVersion" value="33"/<preference name="android-targetSdkVersion" value="35"/g' config.xml
     
     - name: Add Android platform
       run: cordova platform add android
@@ -51,12 +55,7 @@ jobs:
         echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > lifetracker.jks
     
     - name: Build release
-      run: |
-        cd platforms/android/app
-        sed -i 's/targetSdkVersion cordovaConfig.SDK_VERSION/targetSdkVersion 35/g' build.gradle
-        sed -i 's/compileSdkVersion cordovaConfig.COMPILE_SDK_VERSION/compileSdkVersion 35/g' build.gradle
-        cd ../..
-        cordova build android --release
+      run: cordova build android --release
     
     - name: Sign APK
       run: |
@@ -69,7 +68,7 @@ jobs:
     
     - name: Align APK
       run: |
-        $ANDROID_SDK_ROOT/build-tools/33.0.2/zipalign -v 4 \
+        $ANDROID_SDK_ROOT/build-tools/35.0.0/zipalign -v 4 \
           platforms/android/app/build/outputs/apk/release/app-release-unsigned.apk \
           platforms/android/app/build/outputs/apk/release/app-release.apk
     
