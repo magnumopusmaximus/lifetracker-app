@@ -42,14 +42,12 @@ jobs:
     - name: Add Android platform
       run: cordova platform add android
     
-    - name: Fix cordova.gradle build tools
+    - name: Update SDK to 35
       run: |
-        find platforms/android -name "cordova.gradle" -o -name "build.gradle" | xargs sed -i 's/buildToolsVersion = "33.0.2"/buildToolsVersion = "35.0.0"/g'
-        find platforms/android -name "cordova.gradle" -o -name "build.gradle" | xargs sed -i 's/33\.0\.2/35.0.0/g'
-        find platforms/android -name "cordova.gradle" -o -name "build.gradle" | xargs sed -i 's/compileSdkVersion 33/compileSdkVersion 35/g'
-        find platforms/android -name "cordova.gradle" -o -name "build.gradle" | xargs sed -i 's/targetSdkVersion 33/targetSdkVersion 35/g'
-        find platforms/android -name "cordova.gradle" -o -name "build.gradle" | xargs sed -i 's/SDK_VERSION = 33/SDK_VERSION = 35/g'
-        find platforms/android -name "cordova.gradle" -o -name "build.gradle" | xargs sed -i 's/COMPILE_SDK_VERSION = 33/COMPILE_SDK_VERSION = 35/g'
+        sed -i 's/android-33/android-35/g' config.xml
+        sed -i 's/compileSdk = 33/compileSdk = 35/g' platforms/android/app/build.gradle
+        sed -i 's/targetSdk = 33/targetSdk = 35/g' platforms/android/app/build.gradle
+        sed -i 's/buildToolsVersion "33.0.2"/buildToolsVersion "35.0.0"/' platforms/android/app/build.gradle
     
     - name: Update SDK Version
       run: bash update-sdk.sh
@@ -76,7 +74,7 @@ jobs:
           platforms/android/app/build/outputs/apk/release/app-release-unsigned.apk \
           platforms/android/app/build/outputs/apk/release/app-release.apk
     
-    - name: Build AAB (signed)
+    - name: Build AAB
       run: |
         cd platforms/android
         ./gradlew bundleRelease \
@@ -85,7 +83,7 @@ jobs:
           -Pandroid.injected.signing.key.alias="${{ secrets.KEYSTORE_ALIAS }}" \
           -Pandroid.injected.signing.key.password="${{ secrets.KEYSTORE_ALIAS_PASSWORD }}"
     
-    - name: Upload signed APK
+    - name: Upload APK
       uses: actions/upload-artifact@v4
       with:
         name: app-release-signed
