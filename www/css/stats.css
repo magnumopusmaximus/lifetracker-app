@@ -5,10 +5,10 @@
 }
 
 .stat-card {
-    background: #27314c;
+    background: #4f4f4f;
     border-radius: 12px;
     padding: 9px 6px;
-    border: 2px solid #1f2943;
+    border: 2px solid #4b4b4b;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
     cursor: pointer;
     transition: all 0.2s;
@@ -48,7 +48,7 @@
 
 .stat-bar {
     height: 16px;
-    background: #0f1929;
+    background: #272727;
     border-radius: 10px;
     overflow: hidden;
     margin-top: 1.6px;

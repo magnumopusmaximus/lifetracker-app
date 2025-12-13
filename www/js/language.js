@@ -4,6 +4,12 @@ let currentLanguage = localStorage.getItem('language') || 'en'; // Standard: Eng
 const translations = {
     de: {
 
+week: 'Woche',
+        weekPlanning: '📋 Wochenplanung',
+        weekPlanDesc: 'Hier könnt ihr Notizen für die Woche anlassen und die kommenden Tage planen',
+        weekPlanPlaceholder: 'Deine Notizen und Pläne für diese Woche...',
+        achievements: 'Erfolge',
+
         financeManagement: 'Finanzmanagement',
         financePlanningTitle: '📊 Finanzplanung',
         income: 'Einnahmen',
@@ -355,6 +361,12 @@ terrible: 'Furchtbar',
     },
 
     en: {
+
+week: 'Week',
+        weekPlanning: '📋 Weekly Planning',
+        weekPlanDesc: 'Leave notes for the week here and plan the upcoming days',
+        weekPlanPlaceholder: 'Your notes and plans for this week...',
+        achievements: 'Achievements',
 
         financeManagement: 'Financial Management',
         financePlanningTitle: '📊 Financial Planning',
@@ -721,6 +733,12 @@ terrible: 'Terrible',
 
     ru: {
 
+        week: 'Неделя',
+        weekPlanning: '📋 Планирование недели',
+        weekPlanDesc: 'Оставляйте заметки на неделю и планируйте предстоящие дни',
+        weekPlanPlaceholder: 'Ваши заметки и планы на эту неделю...',
+        achievements: 'Достижения',
+
         financeManagement: 'Финансовое управление',
         financePlanningTitle: '📊 Финансовое планирование',
         income: 'Доход',
@@ -1072,6 +1090,12 @@ Name: 'Название',
     },
 
     es: {
+
+week: 'Semana',
+        weekPlanning: '📋 Planificación semanal',
+        weekPlanDesc: 'Deja notas para la semana y planifica los próximos días',
+        weekPlanPlaceholder: 'Tus notas y planes para esta semana...',
+        achievements: 'Logros',
 
         financeManagement: 'Gestión financiera',
         financePlanningTitle: '📊 Planificación Financiera',

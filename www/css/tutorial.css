@@ -213,8 +213,8 @@
 }
 
 .tutorial-header-btn {
-    background: linear-gradient(135deg, #16213e 0%, #1a2842 100%);
-    border: 2px solid #2a3f5f;
+    background: linear-gradient(135deg, #444444 0%, #353535 100%);
+    border: 2px solid #848484;
     font-size: 20px;
     cursor: pointer;
     padding: 0;

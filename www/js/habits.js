@@ -206,9 +206,89 @@ function showHabitDetailModal(habitId) {
     document.getElementById('habitMonthProgress').textContent = 
         `${currentMonthDays} / ${currentMonthGoal} (${currentProgress}%)`;
     
+renderHabitYearHeatmap(habit);
     renderHabitChart(monthlyData, monthlyGoals);
     
     modal.classList.add('show');
+}
+
+function renderHabitYearHeatmap(habit) {
+    const now = new Date();
+    const year = now.getFullYear();
+    
+    // Stats berechnen
+    const completedDays = Object.keys(habit.dates || {}).filter(date => {
+        const d = new Date(date);
+        return d.getFullYear() === year;
+    }).length;
+    
+    let bestMonth = '-';
+    let worstMonth = '-';
+    let monthlyData = new Array(12).fill(0);
+    let monthlyCounts = new Array(12).fill(0);
+    
+    Object.entries(habit.dates || {}).forEach(([dateStr, _]) => {
+        const d = new Date(dateStr);
+        if (d.getFullYear() === year) {
+            const month = d.getMonth();
+            monthlyData[month]++;
+            monthlyCounts[month]++;
+        }
+    });
+    
+    // Beste/schlechteste Monate finden
+    let maxCount = 0, minCount = 31;
+    monthlyData.forEach((count, idx) => {
+        if (monthlyCounts[idx] > 0) {
+            if (count > maxCount) {
+                maxCount = count;
+                bestMonth = t('months')[idx];
+            }
+            if (count < minCount && count > 0) {
+                minCount = count;
+                worstMonth = t('months')[idx];
+            }
+        }
+    });
+    
+    // Heatmap HTML
+    let heatmapHTML = '<div class="mood-heatmap-grid">';
+    const months = t('months');
+    
+    for (let month = 0; month < 12; month++) {
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        
+        heatmapHTML += '<div class="mood-month-row">';
+        heatmapHTML += `<div class="mood-month-label">${months[month]}</div>`;
+        heatmapHTML += '<div class="mood-days-row">';
+        
+        for (let day = 1; day <= 31; day++) {
+            if (day <= daysInMonth) {
+                const date = new Date(year, month, day);
+                const dateStr = date.toDateString();
+                const isCompleted = habit.dates && habit.dates[dateStr];
+                
+                let className = 'mood-heatmap-day empty';
+                if (isCompleted) {
+                    className = 'mood-heatmap-day great';
+                }
+                
+                heatmapHTML += `<div class="${className}" title="${date.toLocaleDateString()}"></div>`;
+            } else {
+                heatmapHTML += '<div class="mood-heatmap-day invisible"></div>';
+            }
+        }
+        
+        heatmapHTML += '</div></div>';
+    }
+    heatmapHTML += '</div>';
+    
+    document.getElementById('habitYearHeatmap').innerHTML = `
+        
+    
+        
+        ${heatmapHTML}
+    `;
 }
 
 function closeHabitDetailModal() {

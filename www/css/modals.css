@@ -19,7 +19,7 @@
 }
 
 .modal-content {
-    background: #1f2943;
+    background: #3b3b3b;
     padding: 20px;
     border-radius: 20px;
     width: 100%;
@@ -50,22 +50,22 @@
 .modal-input {
     width: 100%;
     padding: 14px;
-    border: 2px solid #2a3f5f;
+    border: 2px solid #5a5a5a;
     border-radius: 12px;
     font-size: 15px;
     margin-bottom: 12px;
-    background: #0f1929;
+    background: #2f2f2f;
     color: #ffffff;
 }
 
 .modal-input:focus {
     outline: none;
-    border-color: #00d4ff;
-    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+    border-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
 }
 
 .modal-input::placeholder {
-    color: #5a5a6e;
+    color: #777777;
 }
 
 .modal-buttons {
@@ -89,13 +89,13 @@
 }
 
 .modal-btn.primary {
-    background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
-    color: white;
-    box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+    background: linear-gradient(135deg, #5da5c9 0%, #198ec0 100%);
+    color: rgb(237, 237, 237);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
 }
 
 .modal-btn.secondary {
-    background: #0f1929;
+    background: #212121;
     color: #ffffff;
 
 }
@@ -210,7 +210,7 @@
 .mood-view-year-btn {
     width: 100%;
     padding: 12px;
-    background: linear-gradient(135deg, #102d33 0%, #0099ff 100%);
+    background: linear-gradient(135deg, #3a3a3a 0%, #ffffff 100%);
     border: none;
     border-radius: 12px;
     color: white;
@@ -400,7 +400,7 @@
 @media (max-width: 400px) {
     .modal-content {
         max-width: 95vw;
-        padding: 25px;
+        padding: 18px;
         max-height: 90vh;
     }
     

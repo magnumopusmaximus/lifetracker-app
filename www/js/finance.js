@@ -147,7 +147,7 @@ function renderFinance() {
         
         card.innerHTML = `
             <button class="delete-btn" onclick="deleteFinance(${entry.id})">🗑️</button>
-            <div class="training-type">💰 Gespart</div>
+
             <div class="finance-amount">€${entry.amount.toFixed(2)}</div>
             <div class="training-date">${dateStr}</div>
             ${entry.notes ? `<div class="training-notes">${entry.notes}</div>` : ''}
@@ -194,8 +194,8 @@ function renderFinanzplan() {
     const difference = totalIncomeTotal - totalExpensesTotal;
     
     let html = `
-        <div style="padding: 10px; background: rgba(17, 26, 38, 0.69); border-radius: 12px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px;">
-            <div style="background: rgba(0, 212, 255, 0.08); padding: 11px; border-radius: 8px; border: 1px solid rgba(0, 212, 255, 0.2); text-align: center;">
+        <div style="padding: 10px; background: rgba(34, 34, 34, 0.69); border-radius: 12px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px;">
+            <div style="background: rgba(252, 252, 252, 0.08); padding: 11px; border-radius: 8px; border: 1px solid rgba(0, 212, 255, 0.2); text-align: center;">
                 <div style="font-size: 11px; color: #8b8b9e; font-weight: 500; margin-bottom: 5px;">💰 ${t('income')}</div>
                 <div style="font-size: 16px; font-weight: 700; color: #00d4ff;">${totalIncomeTotal.toFixed(0)}€</div>
             </div>
@@ -209,7 +209,7 @@ function renderFinanzplan() {
             </div>
         </div>
         
-        <div style="background: #0f1929; border-radius: 10px; padding: 14px; margin-bottom: 16px;">
+        <div style="background: #292929ff; border-radius: 10px; padding: 14px; margin-bottom: 16px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
                 <h4 style="margin: 0; color: #00d4ff; font-size: 13px; font-weight: 700; letter-spacing: 0.5px;">💰 ${t('income').toUpperCase()}</h4>
                 <button onclick="showAddIncomeModal()" style="background: #00d4ff; border: none; border-radius: 5px; padding: 6px 11px; color: #000; font-weight: 700; cursor: pointer; font-size: 11px;">+ ${t('add')}</button>
@@ -222,14 +222,14 @@ function renderFinanzplan() {
     const incomeFixed = finanzPlan.income.filter(i => i.type === 'fixed');
     if (incomeFixed.length > 0) {
         incomeFixed.forEach(item => {
-            html += `<div style="background: rgba(0, 212, 255, 0.05); padding: 5px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; border: 1px solid rgba(0, 212, 255, 0.1);">
+            html += `<div style="background: rgba(255, 255, 255, 0.05); padding: 5px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; border: 1px solid rgba(255, 255, 255, 0.1);">
                 <div>
                     <div style="color: #ffffff; font-size: 11px; font-weight: 500;">${item.name}</div>
                     <div style="color: #8b8b9e; font-size: 9px;">${item.value.toFixed(2)}€</div>
                 </div>
                 <div style="display: flex; gap: 5px;">
-                    <button onclick="editPlanItem('${item.id}', 'income')" style="background: transparent; border: 1px solid #2a3f5f; color: #00d4ff; border-radius: 3px; padding: 3px 5px; cursor: pointer; font-size: 10px; transition: all 0.2s;">✏️</button>
-                    <button onclick="deletePlanItem('${item.id}', 'income')" style="background: transparent; border: 1px solid #2a3f5f; color: #ff6464; border-radius: 3px; padding: 3px 5px; cursor: pointer; font-size: 10px; transition: all 0.2s;">🗑️</button>
+                    <button onclick="editPlanItem('${item.id}', 'income')" style="background: transparent; border: 1px solid #555555ff; color: #00d4ff; border-radius: 3px; padding: 3px 5px; cursor: pointer; font-size: 10px; transition: all 0.2s;">✏️</button>
+                    <button onclick="deletePlanItem('${item.id}', 'income')" style="background: transparent; border: 1px solid #626262ff; color: #ff6464; border-radius: 3px; padding: 3px 5px; cursor: pointer; font-size: 10px; transition: all 0.2s;">🗑️</button>
                 </div>
             </div>`;
         });
@@ -244,14 +244,14 @@ function renderFinanzplan() {
     const incomeVariable = finanzPlan.income.filter(i => i.type === 'variable');
     if (incomeVariable.length > 0) {
         incomeVariable.forEach(item => {
-            html += `<div style="background: rgba(0, 212, 255, 0.05); padding: 5px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; border: 1px solid rgba(0, 212, 255, 0.1);">
+            html += `<div style="background: rgba(255, 255, 255, 0.05); padding: 5px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; border: 1px solid rgba(0, 212, 255, 0.1);">
                 <div>
                     <div style="color: #ffffff; font-size: 11px; font-weight: 500;">${item.name}</div>
                     <div style="color: #8b8b9e; font-size: 9px;">${item.value.toFixed(2)}€</div>
                 </div>
                 <div style="display: flex; gap: 5px;">
-                    <button onclick="editPlanItem('${item.id}', 'income')" style="background: transparent; border: 1px solid #2a3f5f; color: #00d4ff; border-radius: 3px; padding: 3px 5px; cursor: pointer; font-size: 10px; transition: all 0.2s;">✏️</button>
-                    <button onclick="deletePlanItem('${item.id}', 'income')" style="background: transparent; border: 1px solid #2a3f5f; color: #ff6464; border-radius: 3px; padding: 3px 5px; cursor: pointer; font-size: 10px; transition: all 0.2s;">🗑️</button>
+                    <button onclick="editPlanItem('${item.id}', 'income')" style="background: transparent; border: 1px solid #545454ff; color: #00d4ff; border-radius: 3px; padding: 3px 5px; cursor: pointer; font-size: 10px; transition: all 0.2s;">✏️</button>
+                    <button onclick="deletePlanItem('${item.id}', 'income')" style="background: transparent; border: 1px solid #656565ff; color: #ff6464; border-radius: 3px; padding: 3px 5px; cursor: pointer; font-size: 10px; transition: all 0.2s;">🗑️</button>
                 </div>
             </div>`;
         });
@@ -261,7 +261,7 @@ function renderFinanzplan() {
     
     html += `</div></div></div>
         
-        <div style="background: #0f1929; border-radius: 10px; padding: 14px;">
+        <div style="background: #282828ff; border-radius: 10px; padding: 14px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
                 <h4 style="margin: 0; color: #ff6464; font-size: 13px; font-weight: 700; letter-spacing: 0.5px;">💸 ${t('expenses').toUpperCase()}</h4>
                 <button onclick="showAddExpenseModal()" style="background: #ff6464; border: none; border-radius: 5px; padding: 6px 11px; color: #fff; font-weight: 700; cursor: pointer; font-size: 11px;">+ ${t('add')}</button>
@@ -274,14 +274,14 @@ function renderFinanzplan() {
     const expensesFixed = finanzPlan.expenses.filter(i => i.type === 'fixed');
     if (expensesFixed.length > 0) {
         expensesFixed.forEach(item => {
-            html += `<div style="background: rgba(255, 100, 100, 0.05); padding: 5px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; border: 1px solid rgba(255, 100, 100, 0.1);">
+            html += `<div style="background: rgba(255, 255, 255, 0.05); padding: 5px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; border: 1px solid rgba(255, 100, 100, 0.1);">
                 <div>
                     <div style="color: #ffffff; font-size: 11px; font-weight: 500;">${item.name}</div>
                     <div style="color: #8b8b9e; font-size: 9px;">${item.value.toFixed(2)}€</div>
                 </div>
                 <div style="display: flex; gap: 5px;">
-                    <button onclick="editPlanItem('${item.id}', 'expenses')" style="background: transparent; border: 1px solid #2a3f5f; color: #ff6464; border-radius: 3px; padding: 3px 5px; cursor: pointer; font-size: 10px; transition: all 0.2s;">✏️</button>
-                    <button onclick="deletePlanItem('${item.id}', 'expenses')" style="background: transparent; border: 1px solid #2a3f5f; color: #ff6464; border-radius: 3px; padding: 3px 5px; cursor: pointer; font-size: 10px; transition: all 0.2s;">🗑️</button>
+                    <button onclick="editPlanItem('${item.id}', 'expenses')" style="background: transparent; border: 1px solid #616161ff; color: #ff6464; border-radius: 3px; padding: 3px 5px; cursor: pointer; font-size: 10px; transition: all 0.2s;">✏️</button>
+                    <button onclick="deletePlanItem('${item.id}', 'expenses')" style="background: transparent; border: 1px solid #5b5b5bff; color: #ff6464; border-radius: 3px; padding: 3px 5px; cursor: pointer; font-size: 10px; transition: all 0.2s;">🗑️</button>
                 </div>
             </div>`;
         });
@@ -296,14 +296,14 @@ function renderFinanzplan() {
     const expensesVariable = finanzPlan.expenses.filter(i => i.type === 'variable');
     if (expensesVariable.length > 0) {
         expensesVariable.forEach(item => {
-            html += `<div style="background: rgba(255, 100, 100, 0.05); padding: 5px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; border: 1px solid rgba(255, 100, 100, 0.1);">
+            html += `<div style="background: rgba(255, 255, 255, 0.05); padding: 5px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; border: 1px solid rgba(255, 100, 100, 0.1);">
                 <div>
                     <div style="color: #ffffff; font-size: 11px; font-weight: 500;">${item.name}</div>
                     <div style="color: #8b8b9e; font-size: 9px;">${item.value.toFixed(2)}€</div>
                 </div>
                 <div style="display: flex; gap: 5px;">
-                    <button onclick="editPlanItem('${item.id}', 'expenses')" style="background: transparent; border: 1px solid #2a3f5f; color: #ff6464; border-radius: 3px; padding: 3px 5px; cursor: pointer; font-size: 10px; transition: all 0.2s;">✏️</button>
-                    <button onclick="deletePlanItem('${item.id}', 'expenses')" style="background: transparent; border: 1px solid #2a3f5f; color: #ff6464; border-radius: 3px; padding: 3px 5px; cursor: pointer; font-size: 10px; transition: all 0.2s;">🗑️</button>
+                    <button onclick="editPlanItem('${item.id}', 'expenses')" style="background: transparent; border: 1px solid #5d5d5dff; color: #ff6464; border-radius: 3px; padding: 3px 5px; cursor: pointer; font-size: 10px; transition: all 0.2s;">✏️</button>
+                    <button onclick="deletePlanItem('${item.id}', 'expenses')" style="background: transparent; border: 1px solid #5a5a5aff; color: #ff6464; border-radius: 3px; padding: 3px 5px; cursor: pointer; font-size: 10px; transition: all 0.2s;">🗑️</button>
                 </div>
             </div>`;
         });

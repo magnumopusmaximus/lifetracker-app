@@ -30,6 +30,25 @@ function init() {
     console.log('App initialized!');
 }
 
+// ===== HARDWARE BACK BUTTON =====
+document.addEventListener('deviceready', function() {
+    document.addEventListener('backbutton', function() {
+        const modals = document.querySelectorAll('.modal.show');
+        
+        if (modals.length > 0) {
+            const lastModal = modals[modals.length - 1];
+            lastModal.classList.remove('show');
+            
+            if (lastModal.id === 'habitDetailModal') closeHabitDetailModal();
+            else if (lastModal.id === 'weeklySummaryModal') closeWeeklySummary();
+            else if (lastModal.id === 'achievementsModal') closeAchievementsModal();
+            else if (lastModal.id === 'moodJournalModal') closeMoodJournal();
+            else if (lastModal.id === 'habitModal') closeHabitModal();
+            else if (lastModal.id === 'moodHeatmapModal') closeMoodHeatmap();
+        }
+    }, false);
+}, false);
+
 // ... rest vom Code
 
 // Override save functions to check achievements
