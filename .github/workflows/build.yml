@@ -39,13 +39,15 @@ jobs:
     - name: Install dependencies
       run: npm install -g cordova && npm install
     
-    - name: Update config.xml for API 35
-      run: |
-        sed -i 's/android-33/android-35/g' config.xml
-        sed -i 's/<preference name="android-targetSdkVersion" value="33"/<preference name="android-targetSdkVersion" value="35"/g' config.xml
-    
     - name: Add Android platform
       run: cordova platform add android
+    
+    - name: Fix cordova.gradle build tools
+      run: |
+        sed -i 's/buildToolsVersion = "33.0.2"/buildToolsVersion = "35.0.0"/g' platforms/android/CordovaLib/cordova.gradle
+        sed -i 's/buildToolsVersion 33.0.2/buildToolsVersion 35.0.0/g' platforms/android/app/build.gradle
+        sed -i 's/compileSdkVersion 33/compileSdkVersion 35/g' platforms/android/app/build.gradle
+        sed -i 's/targetSdkVersion 33/targetSdkVersion 35/g' platforms/android/app/build.gradle
     
     - name: Update SDK Version
       run: bash update-sdk.sh
