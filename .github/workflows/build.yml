@@ -1,5 +1,4 @@
 name: Build Android App
-
 on:
   push:
     branches: [ main ]
@@ -45,6 +44,10 @@ jobs:
     - name: Update SDK Version
       run: bash update-sdk.sh
     
+    - name: Create Keystore
+      run: |
+        echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > lifetracker.jks
+    
     - name: Build release
       run: |
         cd platforms/android/app
@@ -53,8 +56,38 @@ jobs:
         cd ../..
         cordova build android --release
     
+    - name: Sign APK
+      run: |
+        jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 \
+          -keystore lifetracker.jks \
+          -storepass "${{ secrets.KEYSTORE_PASSWORD }}" \
+          -keypass "${{ secrets.KEYSTORE_ALIAS_PASSWORD }}" \
+          platforms/android/app/build/outputs/apk/release/app-release-unsigned.apk \
+          ${{ secrets.KEYSTORE_ALIAS }}
+    
+    - name: Align APK
+      run: |
+        $ANDROID_SDK_ROOT/build-tools/33.0.2/zipalign -v 4 \
+          platforms/android/app/build/outputs/apk/release/app-release-unsigned.apk \
+          platforms/android/app/build/outputs/apk/release/app-release.apk
+    
+    - name: Build AAB (signed)
+      run: |
+        cd platforms/android
+        ./gradlew bundleRelease \
+          -Pandroid.injected.signing.store.file=$(pwd)/../lifetracker.jks \
+          -Pandroid.injected.signing.store.password="${{ secrets.KEYSTORE_PASSWORD }}" \
+          -Pandroid.injected.signing.key.alias="${{ secrets.KEYSTORE_ALIAS }}" \
+          -Pandroid.injected.signing.key.password="${{ secrets.KEYSTORE_ALIAS_PASSWORD }}"
+    
+    - name: Upload signed APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: app-release-signed
+        path: platforms/android/app/build/outputs/apk/release/app-release.apk
+    
     - name: Upload AAB
       uses: actions/upload-artifact@v4
       with:
-        name: app-release
+        name: app-release-aab
         path: platforms/android/app/build/outputs/bundle/release/app-release.aab
