@@ -558,6 +558,8 @@
                 <div class="goal-value" id="staminaGoalDisplay">Set Goal</div>
                 <div class="goal-progress" id="staminaGoalProgress">0 / 0 Trainings</div>
             </div>
+            
+            <button onclick="showStaminaTracksModal()" style="background: linear-gradient(135deg, #5eb3ff 0%, #4b9cff 100%); padding: 10px 16px; border: none; border-radius: 10px; color: white; font-weight: 600; font-size: 14px; cursor: pointer; box-shadow: 0 4px 15px rgba(94, 179, 255, 0.3); width: 100%; margin-bottom: 15px;">🏃 GPS Tracks</button>
 
             <div class="training-list" id="staminaList"></div>
         </div>
@@ -575,7 +577,11 @@
                 <div class="goal-progress" id="strengthGoalProgress">0 / 0 Trainings</div>
             </div>
 
+            <button onclick="showExercisePlanModal()" style="text-align: left; background: linear-gradient(135deg, #ff6b6b 0%, #ff4757 100%); width: 100%; padding: 14px; border: 0px solid #2a3f5f00; border-radius: 12px; color: #ffffff; font-weight: 600; cursor: pointer; margin-bottom: 18px; font-size: 15px;" id="strengthScreenExerciseBtn" data-i18n="exercisePlan">📈 Exercise Plan</button>
+
             <div class="training-list" id="strengthList"></div>
+
+
         </div>
 
         <!-- Finance Screen -->
@@ -726,6 +732,82 @@
         </div>
     </div>
 
+    <!-- === EXERCISE PLAN MODALS === -->
+
+
+    <!-- === EXERCISE PLAN MODALS === -->
+    <div class="modal" id="exercisePlanModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header-custom">
+                <button class="modal-back-btn" onclick="closeExercisePlanModal()"><</button>
+                <h2 class="modal-title-inline" id="exercisePlanTitle">Exercise Plan</h2>
+            </div>
+            <button onclick="showAddExerciseModal()" style="background: linear-gradient(135deg, #ff6b6b 0%, #ff4757 100%); padding: 10px 16px; border: none; border-radius: 10px; color: white; font-weight: 600; font-size: 14px; cursor: pointer; box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3); width: 100%; margin-bottom: 15px;">+ Add Exercise</button>
+            <div id="exercisePlanContent"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="exerciseModal">
+        <div class="modal-content">
+            <h2 class="modal-title" data-i18n="addExercise">Add Exercise</h2>
+            <div class="modal-label" data-i18n="exerciseName">Exercise Name:</div>
+            <input type="text" class="modal-input" id="exerciseName" placeholder="e.g. Bench Press, Squats" data-i18n-placeholder="exerciseName">
+            <div class="modal-label" data-i18n="unit">Unit:</div>
+            <select class="modal-input" id="exerciseUnit">
+                <option value="kg">kg</option>
+                <option value="km">km</option>
+                <option value="reps" data-i18n="reps">Reps</option>
+            </select>
+            <div class="modal-label" data-i18n="currentValue">Current Value:</div>
+            <input type="number" class="modal-input" id="exerciseValue" placeholder="e.g. 100" step="0.5" data-i18n-placeholder="currentValue">
+            <div class="modal-buttons">
+                <button class="modal-btn secondary" onclick="closeExerciseModal()">Cancel</button>
+                <button class="modal-btn primary" onclick="addExercise()">Add</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="editExerciseModal">
+        <div class="modal-content">
+            <h2 class="modal-title" data-i18n="editExercise">Edit Exercise</h2>
+            <div class="modal-label" data-i18n="exerciseName">Exercise Name:</div>
+            <input type="text" class="modal-input" id="editExerciseName" placeholder="e.g. Bench Press, Squats" data-i18n-placeholder="exerciseName">
+            <div class="modal-label" data-i18n="unit">Unit:</div>
+            <select class="modal-input" id="editExerciseUnit">
+                <option value="kg">kg</option>
+                <option value="km">km</option>
+                <option value="reps" data-i18n="reps">Reps</option>
+            </select>
+            <div class="modal-label" data-i18n="currentValue">This Month Value:</div>
+            <input type="number" class="modal-input" id="editExerciseValue" placeholder="e.g. 105" step="0.5" data-i18n-placeholder="currentValue">
+            <div class="modal-buttons">
+                <button class="modal-btn secondary" onclick="closeEditExerciseModal()">Cancel</button>
+                <button class="modal-btn primary" onclick="saveExerciseEdit()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- === STAMINA TRACKS MODAL === -->
+    <div class="modal" id="staminaryTracksModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header-custom">
+                <button class="modal-back-btn" onclick="closeStaminaTracksModal()"><</button>
+                <h2 class="modal-title-inline">🏃 GPS Tracks</h2>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+                <button id="startTrackBtn" onclick="isRecording ? stopTracking() : startTracking()" style="background: linear-gradient(135deg, #5eb3ff 0%, #4b9cff 100%); padding: 12px 16px; border: none; border-radius: 10px; color: white; font-weight: 600; font-size: 14px; cursor: pointer; box-shadow: 0 4px 15px rgba(94, 179, 255, 0.3);">🎯 Start Recording</button>
+                <button onclick="showCurrentLocation()" style="background: #2c2c2c; padding: 12px 16px; border: none; border-radius: 10px; color: white; font-weight: 600; font-size: 14px; cursor: pointer;">📍 Standort</button>
+            </div>
+            
+            <div id="trackingDisplay"></div>
+            
+            <div id="trackingMap" style="width: 100%; height: 300px; border-radius: 8px; margin-bottom: 15px; background: #2a2a2a; border: 2px solid #444444;"></div>
+            
+            <div id="staminaryTracksContent" style="margin-top: 15px;"></div>
+        </div>
+    </div>
+
     <!-- === FINANCE MODALS === -->
     <div class="modal" id="financeGoalModal">
         <div class="modal-content">
@@ -845,36 +927,6 @@
             <div class="modal-checkbox-row">
                 <input type="checkbox" id="editTrackerShowMoney">
                 <label for="editTrackerShowMoney">Show money saved</label>
-            </div>
-            
-            <div class="modal-buttons">
-                <button class="modal-btn secondary" onclick="closeEditTrackerModal()">Cancel</button>
-                <button class="modal-btn primary" onclick="saveTrackerEdit()">Save</button>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal" id="editTrackerModal">
-        <div class="modal-content">
-            <h2 class="modal-title">Edit Tracker</h2>
-            
-            <div class="modal-label">Name:</div>
-            <input type="text" class="modal-input" id="editTrackerName" placeholder="Name">
-            
-<div class="modal-label" id="editTrackerCostPerWeekLabel">Cost per week:</div>
-            <input type="number" class="modal-input" id="editTrackerCost" placeholder="€" step="0.01">
-            
-            <div class="modal-label">Mode:</div>
-            <select class="modal-input" id="editTrackerMode" onchange="updateEditTrackerModalFields()">
-                <option value="clean">🚫 Clean Mode (Timer)</option>
-                <option value="reduction">📉 Reduction Mode (Calendar)</option>
-            </select>
-            
-
-            
-            <div id="editTrackerDailyLimitContainer" style="display: none;">
-                <div class="modal-label">Daily Limit:</div>
-                <input type="number" class="modal-input" id="editTrackerDailyLimit" placeholder="e.g. 3" min="1">
             </div>
             
             <div class="modal-buttons">
@@ -1310,12 +1362,15 @@
     <script src="js/habits.js"></script>
     <script src="js/stamina.js"></script>
     <script src="js/strength.js"></script>
+    <script src="js/exercise-plan.js"></script>
     <script src="js/finance.js"></script>
     <script src="js/stats.js"></script>
     <script src="js/overview.js"></script>
     <script src="js/achievements.js"></script>
     <script src="js/weekly-summary.js"></script>
     <script src="js/mood-journal.js"></script>
+    <script src="js/exercise-plan.js"></script>
+    <script src="js/stamina-tracks.js"></script>
     <script src="js/swipe.js"></script>
     <script src="js/app.js"></script>
     <script src="js/ads-system.js"></script>
@@ -1331,3 +1386,13 @@
 
 </body>
 </html>
+
+<style>
+#exerciseModal, #editExerciseModal {
+    z-index: 9999 !important;
+}
+
+#exerciseModal .modal-content, #editExerciseModal .modal-content {
+    z-index: 9999 !important;
+}
+</style>

@@ -15,7 +15,7 @@ style.textContent = `
 
 .calendar-day-name {
     text-align: center;
-    color: #8b8b9e;
+    color: #9e9e9eff;
     font-size: 11px;
     font-weight: 700;
     padding: 4px;
@@ -30,7 +30,7 @@ style.textContent = `
 
 .calendar-day {
     aspect-ratio: 1;
-    background: #0f1929;
+    background: #282828ff;
     border-radius: 10px;
     display: flex;
     align-items: center;
@@ -40,7 +40,7 @@ style.textContent = `
     font-size: 14px;
     color: #ffffff;
     font-weight: 600;
-    border: 2px solid #2a3f5f;
+    border: 2px solid #666666ff;
 }
 
 .calendar-day.empty {
@@ -48,19 +48,19 @@ style.textContent = `
 }
 
 .calendar-day.weekend {
-    background: rgba(139, 139, 158, 0.1);
+    background: rgba(157, 157, 157, 0.1);
 }
 
 .calendar-day.checked {
-    background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+    background: linear-gradient(135deg, #ffffffff 0%, #ffffffff 100%);
     color: white;
-    border-color: #00d4ff;
-    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+
+    color: black;
 }
 
 .calendar-day:not(.empty):hover {
     transform: scale(1.1);
-    border-color: #00d4ff;
+    border-color: #ffffffff;
 }
 
 .calendar-day:not(.empty):active {

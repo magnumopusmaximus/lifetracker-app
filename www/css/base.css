@@ -390,7 +390,7 @@ html, body {
     align-items: center;
     gap: 15px;
     margin-bottom: 25px;
-    padding-top: max(30px, env(safe-area-inset-top));
+    padding-top: max(15px, env(safe-area-inset-top));
     margin-top: 0px;
 }
 

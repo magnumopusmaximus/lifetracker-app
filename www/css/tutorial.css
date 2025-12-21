@@ -27,10 +27,10 @@
 }
 
 .tutorial-modal {
-    background: #1f2943;
+    background: #3e3e3e;
     border-radius: 12px;
     padding: 8px 5px;
-    border: 2px solid #3099c2;
+    border: 2px solid #cbcbcb;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
     max-width: 300px;
     width: 100%;
@@ -101,7 +101,7 @@
 
 .tutorial-footer {
     padding: 10px 12px;
-    background: rgba(17, 29, 50, 0.436);
+    background: rgba(35, 35, 35, 0.436);
     border-radius: 0 0 12px 12px;
     flex-shrink: 0;
 }
@@ -116,7 +116,7 @@
 #tutorialStepCounter {
     font-size: 10px;
     font-weight: 700;
-    color: #00d4ff;
+    color: #ffffff;
     min-width: 28px;
     text-align: center;
 }
@@ -162,16 +162,16 @@
 }
 
 .tutorial-btn-primary {
-    background: linear-gradient(135deg, #1eb2e3 0%, #2571a4 100%);
+    background: linear-gradient(135deg, #3d5e80 0%, #2f90b1 100%);
     color: #ffffff;
     border: none;
     font-weight: 800;
-    box-shadow: 0 2px 10px rgba(0, 212, 255, 0.3);
+    box-shadow: 0 2px 10px rgba(255, 255, 255, 0.3);
 }
 
 .tutorial-btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.4);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.4);
 }
 
 .tutorial-btn-primary:active {
@@ -179,10 +179,10 @@
 }
 
 .tutorial-btn-secondary {
-    background: #2f3e65;
+    background: #636363;
     border-radius: 12px;
     padding: 8px 5px;
-    border: 2px solid #2f3e65;
+    border: 2px solid #5f5f5f;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
     color: #ffffff;
 }
@@ -220,7 +220,7 @@
     padding: 0;
     border-radius: 50%;
     transition: all 0.2s;
-    color: #00d4ff;
+    color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -233,8 +233,8 @@
 }
 
 .tutorial-header-btn:hover {
-    border-color: #00d4ff;
-    box-shadow: 0 6px 20px rgba(0, 212, 255, 0.4);
+    border-color: #ffffff;
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.4);
     transform: translateY(-2px);
 }
 
@@ -249,13 +249,13 @@
     justify-content: center;
     gap: 8px;
     padding: 4px 4px;
-    background: rgba(0, 212, 255, 0.1);
-    border: 2px solid #2a3f5f;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #5c5c5c;
     border-radius: 10px;
     cursor: pointer;
     transition: all 0.2s;
     font-family: inherit;
-    color: #00d4ff;
+    color: #ffffff;
     font-weight: 700;
     font-size: 11px;
     text-transform: uppercase;
@@ -263,10 +263,10 @@
 }
 
 .tutorial-language-btn:hover {
-    border-color: #00d4ff;
-    background: rgba(0, 212, 255, 0.2);
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.2);
     transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
 }
 
 .tutorial-language-btn:active {

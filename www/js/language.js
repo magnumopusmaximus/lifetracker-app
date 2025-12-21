@@ -4,6 +4,23 @@ let currentLanguage = localStorage.getItem('language') || 'en'; // Standard: Eng
 const translations = {
     de: {
 
+
+exercisePlan: 'Trainingsplan',
+exercises: 'Übungen',
+exerciseName: 'Übungsname',
+currentValue: 'Aktueller Wert',
+kg: 'kg',
+km: 'km',
+reps: 'Wiederholungen',
+addExercise: 'Übung hinzufügen',
+editExercise: 'Übung bearbeiten',
+deleteExercise: 'Übung löschen',
+yearProgress: 'Jahresfortschritt',
+noExercisesYet: 'Noch keine Übungen',
+addExerciseText: 'Füge eine Übung hinzu, um deinen Fortschritt zu tracken',
+confirmDeleteExercise: 'Übung wirklich löschen?',
+unit: 'Einheit',
+
 week: 'Woche',
         weekPlanning: '📋 Wochenplanung',
         weekPlanDesc: 'Hier könnt ihr Notizen für die Woche anlassen und die kommenden Tage planen',
@@ -361,6 +378,23 @@ terrible: 'Furchtbar',
     },
 
     en: {
+
+
+        exercisePlan: 'Exercise Plan',
+exercises: 'Exercises',
+exerciseName: 'Exercise name',
+currentValue: 'Current value',
+kg: 'kg',
+km: 'km',
+reps: 'Reps',
+addExercise: 'Add exercise',
+editExercise: 'Edit exercise',
+deleteExercise: 'Delete exercise',
+yearProgress: 'Year progress',
+noExercisesYet: 'No exercises yet',
+addExerciseText: 'Add an exercise to track your progress',
+confirmDeleteExercise: 'Delete exercise?',
+unit: 'Unit',
 
 week: 'Week',
         weekPlanning: '📋 Weekly Planning',
@@ -733,6 +767,22 @@ terrible: 'Terrible',
 
     ru: {
 
+        exercisePlan: 'План тренировок',
+exercises: 'Упражнения',
+exerciseName: 'Название упражнения',
+currentValue: 'Текущее значение',
+kg: 'кг',
+km: 'км',
+reps: 'Повторений',
+addExercise: 'Добавить упражнение',
+editExercise: 'Редактировать упражнение',
+deleteExercise: 'Удалить упражнение',
+yearProgress: 'Прогресс за год',
+noExercisesYet: 'Упражнений еще нет',
+addExerciseText: 'Добавьте упражнение, чтобы отслеживать свой прогресс',
+confirmDeleteExercise: 'Удалить упражнение?',
+unit: 'Единица',
+
         week: 'Неделя',
         weekPlanning: '📋 Планирование недели',
         weekPlanDesc: 'Оставляйте заметки на неделю и планируйте предстоящие дни',
@@ -1090,6 +1140,22 @@ Name: 'Название',
     },
 
     es: {
+        
+exercisePlan: 'Plan de Ejercicios',
+exercises: 'Ejercicios',
+exerciseName: 'Nombre del ejercicio',
+currentValue: 'Valor actual',
+kg: 'kg',
+km: 'km',
+reps: 'Repeticiones',
+addExercise: 'Agregar ejercicio',
+editExercise: 'Editar ejercicio',
+deleteExercise: 'Eliminar ejercicio',
+yearProgress: 'Progreso anual',
+noExercisesYet: 'Sin ejercicios aún',
+addExerciseText: 'Agregue un ejercicio para rastrear su progreso',
+confirmDeleteExercise: '¿Eliminar ejercicio?',
+unit: 'Unidad',
 
 week: 'Semana',
         weekPlanning: '📋 Planificación semanal',
