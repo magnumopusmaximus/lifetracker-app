@@ -1,0 +1,47 @@
+{
+  "build": 111,
+  "version": "1.7.1",
+  "force": false,
+  "notes": {
+    "de": [
+      "16 neue animierte Hintergründe, u. a. Synthwave, Koi-Teich, Neon-Stadt, Laternenfest, Bergsee und 8-Bit",
+      "Karten nehmen die Farbe deines Hintergrunds an",
+      "Farbvarianten neu: Vollbild-Vorschau, wischen und direkt ausrüsten",
+      "Shop: Farbvarianten schon vor dem Kauf sichtbar",
+      "Flüssiger: Shop und Fenster laufen stabiler",
+      "Routinen auf dem Startscreen: kein Flackern mehr beim Abhaken",
+      "Wochenplan-Widget zeigt nach Mitternacht offene Aufgaben von gestern",
+      "Neu: „Deine erste Woche“ mit kleinen Zielen und Belohnungen"
+    ],
+    "en": [
+      "16 new animated backgrounds incl. Synthwave, Koi Pond, Neon City, Lantern Festival, Mountain Lake and 8-Bit",
+      "Cards now take on the color of your background",
+      "New color variants: full-screen preview, swipe and equip",
+      "Shop: color variants visible before you buy",
+      "Smoother: shop and sheets run more stable",
+      "Routines on the home screen: no more flicker when checking off",
+      "Weekly plan widget shows yesterday's open tasks after midnight",
+      "New: “Your first week” with small goals and rewards"
+    ],
+    "ru": [
+      "16 новых живых фонов: Синтвейв, Пруд с карпами, Неоновый город, Фестиваль фонариков, Горное озеро, 8-бит и др.",
+      "Карточки принимают цвет твоего фона",
+      "Новые цветовые варианты: полноэкранный просмотр, листай и устанавливай",
+      "Магазин: цветовые варианты видны до покупки",
+      "Плавнее: магазин и окна работают стабильнее",
+      "Рутины на главном экране: больше не мерцают при отметке",
+      "Виджет плана недели показывает невыполненные задачи со вчера",
+      "Новое: «Твоя первая неделя» с маленькими целями и наградами"
+    ],
+    "es": [
+      "16 nuevos fondos animados: Synthwave, Estanque koi, Ciudad neón, Festival de linternas, Lago de montaña, 8 bits y más",
+      "Las tarjetas toman el color de tu fondo",
+      "Nuevas variantes de color: vista a pantalla completa, desliza y equipa",
+      "Tienda: variantes de color visibles antes de comprar",
+      "Más fluido: tienda y ventanas más estables",
+      "Rutinas en la pantalla de inicio: sin parpadeo al marcar",
+      "El widget del plan semanal muestra las tareas pendientes de ayer",
+      "Nuevo: «Tu primera semana» con pequeñas metas y premios"
+    ]
+  }
+}
